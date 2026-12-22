@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f3e8">
+<title>一曲英歌壮，千年潮韵长｜英歌三问</title>
+<style>
+  :root{
+    --paper:#f8f3e8;
+    --red:#a62a22;
+    --ink:#1f1c18;
+    --muted:#6b6258;
+    --line:rgba(31,28,24,.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:4px;}
+  .wrap{width:100%;max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* 开场动画层 */
+  body.intro-lock{overflow:hidden;}
+  body > header,
+  body > main,
+  body > footer{transition:opacity .6s ease;}
+  body.intro-lock > header,
+  body.intro-lock > main,
+  body.intro-lock > footer{opacity:0;visibility:hidden;}
+
+  .intro{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:var(--paper);
+    transition:opacity .45s ease;
+  }
+  .intro.is-out{opacity:0;pointer-events:none;}
+  .intro-stage{
+    position:relative;
+    width:min(62vw,300px);
+  }
+  .intro-stage svg{
+    display:block;
+    width:100%;
+    height:auto;
+    overflow:visible;
+    animation:intro-bob .9s ease-in-out infinite;
+  }
+  @keyframes intro-bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-7px);}
+  }
+  .intro-title{
+    margin:22px 0 0;
+    font-size:14px;
+    letter-spacing:.5em;
+    padding-left:.5em;
+    color:var(--red);
+  }
+  .intro-skip{
+    position:absolute;
+    top:22px;
+    right:22px;
+    padding:7px 18px;
+    font:inherit;
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--muted);
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:999px;
+    cursor:pointer;
+    transition:color .25s ease,border-color .25s ease;
+  }
+  .intro-skip:hover{
+    color:var(--red);
+    border-color:rgba(166,42,34,.4);
+  }
+
+  /* 封面：展厅入口 */
+  .cover{
+    min-height:100vh;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:88px 0 72px;
+    border-bottom:1px solid var(--line);
+  }
+  .kicker{
+    margin:0;
+    font-size:13px;
+    letter-spacing:.42em;
+    padding-left:.42em;
+    color:var(--red);
+  }
+  h1{
+    margin:0;
+    font-size:clamp(48px,10vw,80px);
+    line-height:1.12;
+    letter-spacing:.1em;
+    padding-left:.1em;
+    color:var(--red);
+    font-weight:700;
+  }
+  .subtitle{
+    margin:22px 0 0;
+    font-size:clamp(24px,2.4vw,36px);
+    letter-spacing:.3em;
+    padding-left:.3em;
+    color:var(--ink);
+  }
+  .lead{
+    margin:42px 0 0;
+    font-size:clamp(14px,2vw,16px);
+    letter-spacing:.08em;
+    color:var(--muted);
+  }
+  .directory{
+    list-style:none;
+    width:100%;
+    max-width:640px;
+    margin:56px auto 0;
+    padding:20px 0;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px 48px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .directory a{
+    display:inline-flex;
+    align-items:baseline;
+    gap:10px;
+    color:var(--ink);
+    text-decoration:none;
+    font-size:clamp(15px,2.2vw,17px);
+    letter-spacing:.08em;
+  }
+  .directory .n{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:.82em;
+    letter-spacing:.1em;
+    color:var(--red);
+  }
+  .directory a:hover{color:var(--red);}
+
+  /* 展区 */
+  main > section{
+    padding:clamp(104px,15vh,184px) 0;
+  }
+  main > section + section{
+    border-top:1px solid var(--line);
+  }
+  .plate{
+    max-width:640px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .plate .num{
+    display:block;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:15px;
+    letter-spacing:.34em;
+    padding-left:.34em;
+    color:var(--red);
+  }
+  .plate h2{
+    margin:16px 0 0;
+    font-size:clamp(30px,4.6vw,44px);
+    line-height:1.3;
+    letter-spacing:.12em;
+    padding-left:.12em;
+    color:var(--red);
+    font-weight:700;
+  }
+  .plate p{
+    margin:22px auto 0;
+    max-width:30em;
+    font-size:clamp(14px,2vw,16px);
+    line-height:1.95;
+    letter-spacing:.06em;
+    color:var(--muted);
+  }
+
+  /* 海报 */
+  .poster{
+    max-width:720px;
+    margin:clamp(60px,9vw,104px) auto 0;
+  }
+  .poster a{
+    display:block;
+    padding:10px;
+    background:#fdfaf3;
+    border:1px solid var(--line);
+    box-shadow:0 2px 4px rgba(31,28,24,.04),0 18px 40px rgba(31,28,24,.07);
+    transition:box-shadow .35s ease,border-color .35s ease;
+  }
+  .poster a:hover{
+    border-color:rgba(166,42,34,.35);
+    box-shadow:0 4px 8px rgba(31,28,24,.05),0 24px 52px rgba(31,28,24,.1);
+  }
+  .poster img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  .poster figcaption{
+    margin-top:18px;
+    text-align:center;
+    font-size:13px;
+    letter-spacing:.1em;
+    color:var(--muted);
+  }
+
+  /* 结尾 */
+  .end{padding-bottom:104px;}
+  .end .wrap{max-width:720px;}
+  .end .block{
+    padding-top:28px;
+    border-top:1px solid var(--line);
+  }
+  .end .block + .block{margin-top:52px;}
+  .end h3{
+    margin:0 0 18px;
+    font-size:clamp(15px,2vw,16px);
+    letter-spacing:.26em;
+    color:var(--red);
+    font-weight:700;
+  }
+  .end p{
+    margin:0;
+    font-size:clamp(14px,2vw,16px);
+    line-height:2;
+    color:var(--ink);
+  }
+
+  /* 作品信息 */
+  .credit{
+    text-align:center;
+  }
+  .credit .work-name{
+    margin:0;
+    font-size:clamp(20px,3.4vw,26px);
+    letter-spacing:.14em;
+    padding-left:.14em;
+    color:var(--red);
+    font-weight:700;
+    line-height:1.6;
+  }
+  .credit .work-authors{
+    margin:14px 0 0;
+    font-size:clamp(14px,2vw,16px);
+    letter-spacing:.12em;
+    color:var(--ink);
+  }
+
+  footer{
+    padding:36px 0 48px;
+    text-align:center;
+    font-size:12px;
+    letter-spacing:.16em;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:0 18px;}
+    .cover{min-height:90vh;padding:72px 0 56px;}
+    .lead{margin-top:32px;}
+    .directory{margin-top:44px;gap:12px 28px;}
+    main > section{padding:84px 0;}
+    .end{padding-bottom:84px;}
+    .poster a{padding:6px;}
+    .intro-stage{width:min(72vw,230px);}
+    .intro-skip{top:16px;right:16px;}
+  }
+  @media (max-width:520px){
+    .directory{flex-direction:column;align-items:center;gap:12px;}
+  }
+  @media (max-height:560px){
+    .intro-stage{width:min(42vh,190px);}
+    .intro-title{margin-top:12px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .poster a{transition:none;}
+    .intro-stage svg{animation:none;}
+    .intro{display:none !important;}
+    body.intro-lock{overflow:auto;}
+    body.intro-lock > header,
+    body.intro-lock > main,
+    body.intro-lock > footer{opacity:1;visibility:visible;}
+  }
+</style>
+<noscript>
+<style>
+  .intro{display:none !important;}
+  body.intro-lock{overflow:auto;}
+  body.intro-lock > header,
+  body.intro-lock > main,
+  body.intro-lock > footer{opacity:1 !important;visibility:visible !important;}
+</style>
+</noscript>
+</head>
+<body class="intro-lock">
+
+<div class="intro" id="intro">
+  <button class="intro-skip" id="intro-skip" type="button">点击跳过</button>
+  <div class="intro-stage">
+    <svg viewBox="0 0 260 320" width="260" height="320" role="img" aria-label="英歌舞舞者">
+      <circle cx="130" cy="170" r="44" fill="none" stroke="#a62a22" stroke-width="1.5" opacity="0">
+        <animate attributeName="r" values="44;130" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.38;0" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="130" cy="170" r="44" fill="none" stroke="#a62a22" stroke-width="1.5" opacity="0">
+        <animate attributeName="r" values="44;130" begin="0.9s" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.38;0" begin="0.9s" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+
+      <ellipse cx="126" cy="294" rx="70" ry="10" fill="#1f1c18" opacity=".14">
+        <animate attributeName="rx" values="70;64;70" dur="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".14;.08;.14" dur="0.9s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- 站立的腿 -->
+      <path d="M122,212 L114,286" stroke="#1f1c18" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <ellipse cx="110" cy="288" rx="19" ry="9" fill="#1f1c18"/>
+      <path d="M96,285 Q110,281 124,285" stroke="#c9a227" stroke-width="2" fill="none"/>
+
+      <!-- 抬起的腿 -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 146 212; 9 146 212; 0 146 212" dur="0.9s" repeatCount="indefinite"/>
+        <path d="M146,212 L182,226" stroke="#1f1c18" stroke-width="22" stroke-linecap="round" fill="none"/>
+        <path d="M182,226 L170,258" stroke="#1f1c18" stroke-width="20" stroke-linecap="round" fill="none"/>
+        <ellipse cx="166" cy="262" rx="15" ry="8" fill="#1f1c18"/>
+      </g>
+
+      <!-- 裙摆 -->
+      <path d="M106,204 L96,250 Q130,268 164,250 L154,204 Z" fill="#a62a22"/>
+      <path d="M98,246 Q130,262 162,246" stroke="#c9a227" stroke-width="2.5" fill="none"/>
+
+      <!-- 飘带 -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 104 200; -9 104 200; 0 104 200" dur="1.8s" repeatCount="indefinite"/>
+        <path d="M104,204 Q76,214 54,206 Q72,224 98,220 Z" fill="#a62a22"/>
+      </g>
+
+      <!-- 躯干 -->
+      <path d="M98,124 Q130,108 162,124 L154,206 Q130,218 106,206 Z" fill="#a62a22"/>
+      <path d="M98,124 Q130,108 162,124" stroke="#c9a227" stroke-width="2" fill="none"/>
+      <path d="M114,118 L130,152 L146,118 Q130,110 114,118 Z" fill="#1f1c18"/>
+      <path d="M114,118 L130,152 L146,118" stroke="#c9a227" stroke-width="2" fill="none"/>
+      <circle cx="130" cy="170" r="13" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+      <path d="M122,170 Q130,161 138,170 Q132,178 125,173" fill="none" stroke="#c9a227" stroke-width="2"/>
+      <rect x="104" y="192" width="52" height="12" rx="6" fill="#1f1c18"/>
+      <circle cx="130" cy="198" r="5" fill="#c9a227"/>
+
+      <!-- 左臂 + 英歌槌 -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 98 124; -12 98 124; 0 98 124" dur="0.9s" repeatCount="indefinite"/>
+        <path d="M98,124 L68,142 L46,150" stroke="#a62a22" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18,158 L64,148" stroke="#b98a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M18,158 L6,150 L10,164 Z" fill="#a62a22"/>
+        <circle cx="46" cy="150" r="8" fill="#e8c9a6"/>
+      </g>
+
+      <!-- 右臂 + 英歌槌 -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 162 124; 14 162 124; 0 162 124" dur="0.9s" repeatCount="indefinite"/>
+        <path d="M162,124 L188,104 L196,72" stroke="#a62a22" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M188,90 L214,32" stroke="#b98a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M214,32 L206,16 L220,22 Z" fill="#a62a22"/>
+        <circle cx="196" cy="72" r="8" fill="#e8c9a6"/>
+      </g>
+
+      <!-- 头 + 头饰 -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 130 112; -4 130 112; 0 130 112; 4 130 112; 0 130 112" dur="1.8s" repeatCount="indefinite"/>
+        <circle cx="108" cy="62" r="6" fill="#a62a22"/>
+        <circle cx="116" cy="52" r="6" fill="#a62a22"/>
+        <circle cx="144" cy="52" r="6" fill="#a62a22"/>
+        <circle cx="152" cy="62" r="6" fill="#a62a22"/>
+        <circle cx="130" cy="48" r="7.5" fill="#c9a227"/>
+        <path d="M106,68 Q130,44 154,68" stroke="#1f1c18" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M110,66 Q130,50 150,66" stroke="#d9d2c3" stroke-width="3" fill="none"/>
+        <path d="M106,68 Q100,80 100,92" stroke="#e59aa0" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M154,68 Q160,80 160,92" stroke="#e59aa0" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="130" cy="88" r="23" fill="#a62a22"/>
+        <path d="M110,80 Q117,69 127,76 Q127,86 118,89 Q111,86 110,80 Z" fill="#1f1c18"/>
+        <path d="M150,80 Q143,69 133,76 Q133,86 142,89 Q149,86 150,80 Z" fill="#1f1c18"/>
+        <path d="M112,70 Q120,62 130,68" stroke="#f8f3e8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M148,70 Q140,62 130,68" stroke="#f8f3e8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M130,62 L126,72 L130,69 L134,72 Z" fill="#f8f3e8"/>
+        <circle cx="119" cy="81" r="2.2" fill="#f8f3e8"/>
+        <circle cx="141" cy="81" r="2.2" fill="#f8f3e8"/>
+        <path d="M126,97 Q130,95 134,97" stroke="#1f1c18" stroke-width="2" fill="none"/>
+        <path d="M118,100 Q130,106 142,100" stroke="#1f1c18" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M124,98 Q120,108 114,114" stroke="#1f1c18" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M136,98 Q140,108 146,114" stroke="#1f1c18" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <p class="intro-title">英歌三问</p>
+</div>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <p class="kicker">英歌舞系列线上展板</p>
+    <h1>一曲英歌壮<br>千年潮韵长</h1>
+    <p class="subtitle">英歌三问</p>
+    <p class="lead">从文化认知，到表演现场，再到角色识别。</p>
+    <ul class="directory">
+      <li><a href="#s1"><span class="n">01</span>何为英歌舞</a></li>
+      <li><a href="#s2"><span class="n">02</span>英歌怎么跳</a></li>
+      <li><a href="#s3"><span class="n">03</span>如何读懂角色</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section id="s1">
+    <div class="wrap">
+      <div class="plate">
+        <span class="num">01</span>
+        <h2>何为英歌舞</h2>
+        <p>流传于潮汕乡野的群体之舞，融舞蹈、武术与戏曲于一体，至今仍在岁时节庆里起舞。</p>
+      </div>
+      <figure class="poster">
+        <a href="1.jpg" target="_blank" rel="noopener" title="在新标签页查看原图">
+          <img src="1.jpg" alt="英歌舞概览展板">
+        </a>
+        <figcaption>图 1　英歌舞概览：源流、艺术特色与当代传承</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="wrap">
+      <div class="plate">
+        <span class="num">02</span>
+        <h2>英歌怎么跳</h2>
+        <p>槌起槌落之间，步法与阵型彼此呼应，一队人便踏出同一种节奏。</p>
+      </div>
+      <figure class="poster">
+        <a href="2.jpg" target="_blank" rel="noopener" title="在新标签页查看原图">
+          <img src="2.jpg" alt="英歌舞动作阵型展板" loading="lazy" decoding="async">
+        </a>
+        <figcaption>图 2　英歌动作与阵型：棒法、步法与队形调度</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="s3">
+    <div class="wrap">
+      <div class="plate">
+        <span class="num">03</span>
+        <h2>如何读懂角色</h2>
+        <p>脸谱与服饰先于言语开口，色彩一落，角色的性情便已分明。</p>
+      </div>
+      <figure class="poster">
+        <a href="3.jpg" target="_blank" rel="noopener" title="在新标签页查看原图">
+          <img src="3.jpg" alt="英歌舞脸谱与服饰展板" loading="lazy" decoding="async">
+        </a>
+        <figcaption>图 3　英歌脸谱与服饰：以色彩辨认角色</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="end" id="end">
+    <div class="wrap">
+      <div class="block">
+        <h3>项目小结</h3>
+        <p>本次展板《一曲英歌壮，千年潮韵长》以三问为线索，由文化认知而入表演现场，再由表演现场转向角色识别。三张海报各有侧重，合起来是一次对英歌舞的完整观看：先知其来处，再观其阵势，最后读懂一张脸。</p>
+      </div>
+
+      <div class="block credit">
+        <p class="work-name">作品名称：《一曲英歌壮，千年潮韵长》</p>
+        <p class="work-authors">作者：汪雨萱、胡婉莹、刘晓彤、邓苑彤、桑妍</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>英歌三问 · 一曲英歌壮，千年潮韵长</footer>
+
+<script>
+(function(){
+  var intro = document.getElementById('intro');
+  var skip = document.getElementById('intro-skip');
+  var body = document.body;
+  if(!intro){
+    body.classList.remove('intro-lock');
+    return;
+  }
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finished = false;
+
+  function finish(){
+    if(finished) return;
+    finished = true;
+    intro.classList.add('is-out');
+    body.classList.remove('intro-lock');
+    window.setTimeout(function(){
+      if(intro.parentNode) intro.parentNode.removeChild(intro);
+    }, 700);
+  }
+
+  if(reduced){
+    if(intro.parentNode) intro.parentNode.removeChild(intro);
+    body.classList.remove('intro-lock');
+    return;
+  }
+
+  var timer = window.setTimeout(finish, 4500);
+
+  if(skip){
+    skip.addEventListener('click', function(){
+      window.clearTimeout(timer);
+      finish();
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' || e.key === 'Esc'){
+      window.clearTimeout(timer);
+      finish();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
