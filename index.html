@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f3e8">
+<title>一曲英歌壮，千年潮韵长｜英歌三问</title>
+<style>
+  :root{
+    --paper:#f8f3e8;
+    --red:#a62a22;
+    --ink:#1f1c18;
+    --muted:#6b6258;
+    --line:rgba(31,28,24,.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:4px;}
+  .wrap{width:100%;max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* 开场动画层 */
+  body.intro-lock{overflow:hidden;}
+  body > header,
+  body > main,
+  body > footer{transition:opacity .6s ease;}
+  body.intro-lock > header,
+  body.intro-lock > main,
+  body.intro-lock > footer{opacity:0;visibility:hidden;}
+
+  .intro{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:var(--paper);
+    transition:opacity .45s ease;
+  }
+  .intro.is-out{opacity:0;pointer-events:none;}
+  .intro-stage{
+    position:relative;
+    width:min(62vw,300px);
+  }
+  .intro-stage svg{
+    display:block;
+    width:100%;
+    height:auto;
+    overflow:visible;
+    animation:intro-bob .9s ease-in-out infinite;
+  }
+  @keyframes intro-bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-7px);}
+  }
+  .intro-title{
+    margin:22px 0 0;
+    font-size:14px;
+    letter-spacing:.5em;
+    padding-left:.5em;
+    color:var(--red);
+  }
+  .intro-skip{
+    position:absolute;
+    top:22px;
+    right:22px;
+    padding:7px 18px;
+    font:inherit;
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--muted);
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:999px;
+    cursor:pointer;
+    transition:color .25s ease,border-color .25s ease;
+  }
+  .intro-skip:hover{
+    color:var(--red);
+    border-color:rgba(166,42,34,.4);
+  }
+
+  /* 封面：展厅入口 */
+  .cover{
+    min-height:100vh;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:88px 0 72px;
+    border-bottom:1px solid var(--line);
+  }
+  .kicker{
+    margin:0;
+    font-size:13px;
+    letter-spacing:.42em;
+    padding-left:.42em;
+    color:var(--red);
+  }
+  h1{
+    margin:0;
+    font-size:clamp(48px,10vw,80px);
+    line-height:1.12;
+    letter-spacing:.1em;
+    padding-left:.1em;
+    color:var(--red);
+    font-weight:700;
+  }
+  .subtitle{
+    margin:22px 0 0;
+    font-size:clamp(24px,2.4vw,36px);
+    letter-spacing:.3em;
+    padding-left:.3em;
+    color:var(--ink);
+  }
+  .lead{
+    margin:42px 0 0;
+    font-size:clamp(14px,2vw,16px);
+    letter-spacing:.08em;
+    color:var(--muted);
+  }
+  .directory{
+    list-style:none;
+    width:100%;
+    max-width:640px;
+    margin:56px auto 0;
+    padding:20px 0;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px 48px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .directory a{
+    display:inline-flex;
+    align-items:baseline;
+    gap:10px;
+    color:var(--ink);
+    text-decoration:none;
+    font-size:clamp(15px,2.2vw,17px);
+    letter-spacing:.08em;
+  }
+  .directory .n{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:.82em;
+    letter-spacing:.1em;
+    color:var(--red);
+  }
+  .directory a:hover{color:var(--red);}
+
+  /* 展区 */
+  main > section{
+    padding:clamp(104px,15vh,184px) 0;
+  }
+  main > section + section{
+    border-top:1px solid var(--line);
+  }
+  .plate{
+    max-width:640px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .plate .num{
+    display:block;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:15px;
+    letter-spacing:.34em;
+    padding-left:.34em;
+    color:var(--red);
+  }
+  .plate h2{
+    margin:16px 0 0;
+    font-size:clamp(30px,4.6vw,44px);
+    line-height:1.3;
+    letter-spacing:.12em;
+    padding-left:.12em;
+    color:var(--red);
+    font-weight:700;
+  }
+  .plate p{
+    margin:22px auto 0;
+    max-width:30em;
+    font-size:clamp(14px,2vw,16px);
+    line-height:1.95;
+    letter-spacing:.06em;
+    color:var(--muted);
+  }
+
+  /* 海报 */
+  .poster{
+    max-width:720px;
+    margin:clamp(60px,9vw,104px) auto 0;
+  }
+  .poster a{
+    display:block;
+    padding:10px;
+    background:#fdfaf3;
+    border:1px solid var(--line);
+    box-shadow:0 2px 4px rgba(31,28,24,.04),0 18px 40px rgba(31,28,24,.07);
+    transition:box-shadow .35s ease,border-color .35s ease;
+  }
+  .poster a:hover{
+    border-color:rgba(166,42,34,.35);
+    box-shadow:0 4px 8px rgba(31,28,24,.05),0 24px 52px rgba(31,28,24,.1);
+  }
+  .poster img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  .poster figcaption{
+    margin-top:18px;
+    text-align:center;
+    font-size:13px;
+    letter-spacing:.1em;
+    color:var(--muted);
+  }
+
+  /* 结尾 */
+  .end{padding-bottom:104px;}
+  .end .wrap{max-width:720px;}
+  .end .block{
+    padding-top:28px;
+    border-top:1px solid var(--line);
+  }
+  .end .block + .block{margin-top:52px;}
+  .end h3{
+    margin:0 0 18px;
+    font-size:clamp(15px,2vw,16px);
+    letter-spacing:.26em;
+    color:var(--red);
+    font-weight:700;
+  }
+  .end p{
+    margin:0;
+    font-size:clamp(14px,2vw,16px);
+    line-height:2;
+    color:var(--ink);
+  }
+
+  /* 作品信息 */
+  .credit{
+    text-align:center;
+  }
+  .credit .work-name{
+    margin:0;
+    font-size:clamp(20px,3.4vw,26px);
+    letter-spacing:.14em;
+    padding-left:.14em;
+    color:var(--red);
+    font-weight:700;
+    line-height:1.6;
+  }
+  .credit .work-authors{
+    margin:14px 0 0;
+    font-size:clamp(14px,2vw,16px);
+    letter-spacing:.12em;
+    color:var(--ink);
+  }
+
+  footer{
+    padding:36px 0 48px;
+    text-align:center;
+    font-size:12px;
+    letter-spacing:.16em;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:0 18px;}
+    .cover{min-height:90vh;padding:72px 0 56px;}
+    .lead{margin-top:32px;}
+    .directory{margin-top:44px;gap:12px 28px;}
+    main > section{padding:84px 0;}
+    .end{padding-bottom:84px;}
+    .poster a{padding:6px;}
+    .intro-stage{width:min(72vw,230px);}
+    .intro-skip{top:16px;right:16px;}
+  }
+  @media (max-width:520px){
+    .directory{flex-direction:column;align-items:center;gap:12px;}
+  }
+  @media (max-height:560px){
+    .intro-stage{width:min(42vh,190px);}
+    .intro-title{margin-top:12px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .poster a{transition:none;}
+    .intro-stage svg{animation:none;}
+    .intro{display:none !important;}
+    body.intro-lock{overflow:auto;}
+    body.intro-lock > header,
+    body.intro-lock > main,
+    body.intro-lock > footer{opacity:1;visibility:visible;}
+  }
+
+  /* ==================== 第四部分开始：百科样式 ==================== */
+  .wiki{
+    --wiki-gold:#b08a3e;
+    --wiki-gold-soft:rgba(176,138,62,.38);
+    --wiki-card:#fdfaf3;
+    padding:clamp(88px,12vh,140px) 0;
+  }
+  .wiki .wrap{max-width:760px;}
+
+  /* 标题区 */
+  .wiki-head{max-width:660px;margin:0 auto;text-align:center;}
+  .wiki-kicker{
+    display:inline-flex;align-items:center;gap:14px;
+    margin:0;font-size:13px;letter-spacing:.34em;padding-left:.34em;
+    color:var(--wiki-gold);
+  }
+  .wiki-kicker::before,
+  .wiki-kicker::after{
+    content:"";display:block;width:34px;height:1px;background:var(--wiki-gold-soft);
+  }
+  .wiki-head h2{
+    margin:20px 0 0;
+    font-size:clamp(32px,5vw,48px);
+    line-height:1.25;letter-spacing:.16em;padding-left:.16em;
+    color:var(--red);font-weight:700;
+  }
+  .wiki-lead{
+    margin:20px auto 0;max-width:34em;
+    font-size:clamp(14px,2vw,16px);line-height:1.95;color:var(--muted);
+  }
+
+  /* 两个视图：百科首页 / 栏目页 */
+  .wiki-view{margin-top:48px;}
+  .wiki-view[hidden]{display:none;}
+
+  /* 百科首页：栏目卡片 */
+  .wiki-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .wiki-card{
+    display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+    width:100%;padding:20px 22px 18px;
+    text-align:left;font:inherit;color:inherit;cursor:pointer;
+    background:var(--wiki-card);
+    border:1px solid var(--wiki-gold-soft);
+    border-top:2px solid var(--red);
+    border-radius:2px;
+    transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+  }
+  .wiki-card:hover{
+    background:#fffdf7;
+    border-color:rgba(166,42,34,.55);
+    box-shadow:0 10px 24px rgba(31,28,24,.07);
+  }
+  .wiki-card:focus-visible{outline:2px solid var(--red);outline-offset:3px;}
+  .wiki-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;}
+  .wiki-card-letter{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;line-height:1;
+    font-family:Georgia,"Times New Roman",serif;font-size:15px;
+    color:var(--red);border:1px solid rgba(166,42,34,.35);
+  }
+  .wiki-card-count{font-size:12px;letter-spacing:.08em;color:var(--muted);}
+  .wiki-card-name{
+    font-size:clamp(18px,2.6vw,22px);line-height:1.5;
+    letter-spacing:.12em;color:var(--red);font-weight:700;
+  }
+  .wiki-card-tag{font-size:13px;line-height:1.7;color:var(--muted);}
+  .wiki-card-more{margin-top:6px;font-size:12px;letter-spacing:.14em;color:var(--wiki-gold);}
+  .wiki-home-note{
+    margin:26px auto 0;max-width:36em;text-align:center;
+    font-size:13px;line-height:1.85;color:var(--muted);
+  }
+
+  /* 返回按钮 */
+  .wiki-back{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 18px;font:inherit;font-size:13px;letter-spacing:.1em;
+    color:var(--muted);background:transparent;
+    border:1px solid var(--line);border-radius:999px;cursor:pointer;
+    transition:color .2s ease,border-color .2s ease;
+  }
+  .wiki-back:hover{color:var(--red);border-color:rgba(166,42,34,.5);}
+  .wiki-back:focus-visible{outline:2px solid var(--red);outline-offset:3px;}
+  .wiki-back-btm{margin-top:34px;}
+
+  /* 栏目页头部 */
+  .wiki-cat-head{margin-top:28px;padding-bottom:22px;border-bottom:1px solid var(--line);}
+  .wiki-cat-letter{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;line-height:1;
+    font-family:Georgia,"Times New Roman",serif;font-size:16px;
+    color:var(--red);border:1px solid rgba(166,42,34,.35);
+  }
+  .wiki-cat-head h3{
+    margin:12px 0 0;
+    font-size:clamp(26px,4vw,36px);line-height:1.35;letter-spacing:.12em;
+    color:var(--red);font-weight:700;
+  }
+  .wiki-cat-head p{
+    margin:14px 0 0;max-width:36em;
+    font-size:14px;line-height:1.9;color:var(--muted);
+  }
+  .wiki-list{margin-top:24px;}
+
+  /* 词条卡片：用原生 details/summary 做展开收起 */
+  .entry{
+    background:var(--wiki-card);
+    border:1px solid var(--wiki-gold-soft);
+    border-left:3px solid var(--red);
+    border-radius:2px;
+  }
+  .entry + .entry{margin-top:12px;}
+  .entry summary{
+    position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;
+    padding:17px 52px 17px 20px;cursor:pointer;list-style:none;
+  }
+  .entry summary::-webkit-details-marker{display:none;}
+  .entry summary:focus-visible{outline:2px solid var(--red);outline-offset:-2px;}
+  .entry summary::after{
+    content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);
+    font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1;
+    color:var(--wiki-gold);
+  }
+  .entry[open] summary::after{content:"−";}
+  .entry-code{
+    font-family:Georgia,"Times New Roman",serif;font-size:13px;
+    letter-spacing:.08em;line-height:1.6;
+    color:var(--red);border:1px solid rgba(166,42,34,.35);padding:1px 7px;
+  }
+  .entry-name{
+    font-size:clamp(16px,2.2vw,18px);line-height:1.6;
+    letter-spacing:.04em;font-weight:700;color:var(--ink);
+  }
+  .entry-one{flex-basis:100%;font-size:14px;line-height:1.8;color:var(--muted);}
+  .entry-body{padding:2px 20px 20px;border-top:1px dashed var(--line);}
+  .entry-text{margin:16px 0 0;font-size:15px;line-height:1.95;color:var(--ink);}
+  .entry-back{
+    margin-top:16px;padding:0;background:none;border:none;
+    font:inherit;font-size:13px;letter-spacing:.08em;color:var(--red);
+    cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+  }
+  .entry-back:hover{color:var(--ink);}
+
+  /* 手机端 */
+  @media (max-width:640px){
+    .wiki{padding:72px 0;}
+    .wiki-grid{grid-template-columns:1fr;gap:12px;}
+    .wiki-view{margin-top:36px;}
+    .entry summary{padding:15px 46px 15px 16px;}
+    .entry summary::after{right:16px;}
+    .entry-body{padding:2px 16px 18px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .wiki-card,.wiki-back{transition:none;}
+  }
+  /* ==================== 第四部分结束：百科样式 ==================== */
+</style>
+<noscript>
+<style>
+  .intro{display:none !important;}
+  body.intro-lock{overflow:auto;}
+  body.intro-lock > header,
+  body.intro-lock > main,
+  body.intro-lock > footer{opacity:1 !important;visibility:visible !important;}
+</style>
+</noscript>
+</head>
+<body class="intro-lock">
+
+<div class="intro" id="intro">
+  <button class="intro-skip" id="intro-skip" type="button">点击跳过</button>
+  <div class="intro-stage">
+    <svg viewBox="0 0 260 320" width="260" height="320" role="img" aria-label="英歌舞舞者">
+      <circle cx="130" cy="170" r="44" fill="none" stroke="#a62a22" stroke-width="1.5" opacity="0">
+        <animate attributeName="r" values="44;130" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.38;0" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="130" cy="170" r="44" fill="none" stroke="#a62a22" stroke-width="1.5" opacity="0">
+        <animate attributeName="r" values="44;130" begin="0.9s" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.38;0" begin="0.9s" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+
+      <ellipse cx="126" cy="294" rx="70" ry="10" fill="#1f1c18" opacity=".14">
+        <animate attributeName="rx" values="70;64;70" dur="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".14;.08;.14" dur="0.9s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- 站立的腿 -->
+      <path d="M122,212 L114,286" stroke="#1f1c18" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <ellipse cx="110" cy="288" rx="19" ry="9" fill="#1f1c18"/>
+      <path d="M96,285 Q110,281 124,285" stroke="#c9a227" stroke-width="2" fill="none"/>
+
+      <!-- 抬起的腿 -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 146 212; 9 146 212; 0 146 212" dur="0.9s" repeatCount="indefinite"/>
+        <path d="M146,212 L182,226" stroke="#1f1c18" stroke-width="22" stroke-linecap="round" fill="none"/>
+        <path d="M182,226 L170,258" stroke="#1f1c18" stroke-width="20" stroke-linecap="round" fill="none"/>
+        <ellipse cx="166" cy="262" rx="15" ry="8" fill="#1f1c18"/>
+      </g>
+
+      <!-- 裙摆 -->
+      <path d="M106,204 L96,250 Q130,268 164,250 L154,204 Z" fill="#a62a22"/>
+      <path d="M98,246 Q130,262 162,246" stroke="#c9a227" stroke-width="2.5" fill="none"/>
+
+      <!-- 飘带 -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 104 200; -9 104 200; 0 104 200" dur="1.8s" repeatCount="indefinite"/>
+        <path d="M104,204 Q76,214 54,206 Q72,224 98,220 Z" fill="#a62a22"/>
+      </g>
+
+      <!-- 躯干 -->
+      <path d="M98,124 Q130,108 162,124 L154,206 Q130,218 106,206 Z" fill="#a62a22"/>
+      <path d="M98,124 Q130,108 162,124" stroke="#c9a227" stroke-width="2" fill="none"/>
+      <path d="M114,118 L130,152 L146,118 Q130,110 114,118 Z" fill="#1f1c18"/>
+      <path d="M114,118 L130,152 L146,118" stroke="#c9a227" stroke-width="2" fill="none"/>
+      <circle cx="130" cy="170" r="13" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+      <path d="M122,170 Q130,161 138,170 Q132,178 125,173" fill="none" stroke="#c9a227" stroke-width="2"/>
+      <rect x="104" y="192" width="52" height="12" rx="6" fill="#1f1c18"/>
+      <circle cx="130" cy="198" r="5" fill="#c9a227"/>
+
+      <!-- 左臂 + 英歌槌 -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 98 124; -12 98 124; 0 98 124" dur="0.9s" repeatCount="indefinite"/>
+        <path d="M98,124 L68,142 L46,150" stroke="#a62a22" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18,158 L64,148" stroke="#b98a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M18,158 L6,150 L10,164 Z" fill="#a62a22"/>
+        <circle cx="46" cy="150" r="8" fill="#e8c9a6"/>
+      </g>
+
+      <!-- 右臂 + 英歌槌 -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 162 124; 14 162 124; 0 162 124" dur="0.9s" repeatCount="indefinite"/>
+        <path d="M162,124 L188,104 L196,72" stroke="#a62a22" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M188,90 L214,32" stroke="#b98a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M214,32 L206,16 L220,22 Z" fill="#a62a22"/>
+        <circle cx="196" cy="72" r="8" fill="#e8c9a6"/>
+      </g>
+
+      <!-- 头 + 头饰 -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 130 112; -4 130 112; 0 130 112; 4 130 112; 0 130 112" dur="1.8s" repeatCount="indefinite"/>
+        <circle cx="108" cy="62" r="6" fill="#a62a22"/>
+        <circle cx="116" cy="52" r="6" fill="#a62a22"/>
+        <circle cx="144" cy="52" r="6" fill="#a62a22"/>
+        <circle cx="152" cy="62" r="6" fill="#a62a22"/>
+        <circle cx="130" cy="48" r="7.5" fill="#c9a227"/>
+        <path d="M106,68 Q130,44 154,68" stroke="#1f1c18" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M110,66 Q130,50 150,66" stroke="#d9d2c3" stroke-width="3" fill="none"/>
+        <path d="M106,68 Q100,80 100,92" stroke="#e59aa0" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M154,68 Q160,80 160,92" stroke="#e59aa0" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="130" cy="88" r="23" fill="#a62a22"/>
+        <path d="M110,80 Q117,69 127,76 Q127,86 118,89 Q111,86 110,80 Z" fill="#1f1c18"/>
+        <path d="M150,80 Q143,69 133,76 Q133,86 142,89 Q149,86 150,80 Z" fill="#1f1c18"/>
+        <path d="M112,70 Q120,62 130,68" stroke="#f8f3e8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M148,70 Q140,62 130,68" stroke="#f8f3e8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M130,62 L126,72 L130,69 L134,72 Z" fill="#f8f3e8"/>
+        <circle cx="119" cy="81" r="2.2" fill="#f8f3e8"/>
+        <circle cx="141" cy="81" r="2.2" fill="#f8f3e8"/>
+        <path d="M126,97 Q130,95 134,97" stroke="#1f1c18" stroke-width="2" fill="none"/>
+        <path d="M118,100 Q130,106 142,100" stroke="#1f1c18" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M124,98 Q120,108 114,114" stroke="#1f1c18" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M136,98 Q140,108 146,114" stroke="#1f1c18" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <p class="intro-title">英歌三问</p>
+</div>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <p class="kicker">英歌舞系列线上展板</p>
+    <h1>一曲英歌壮<br>千年潮韵长</h1>
+    <p class="subtitle">英歌三问</p>
+    <p class="lead">从文化认知，到表演现场，再到角色识别。</p>
+    <ul class="directory">
+      <li><a href="#s1"><span class="n">01</span>何为英歌舞</a></li>
+      <li><a href="#s2"><span class="n">02</span>英歌怎么跳</a></li>
+      <li><a href="#s3"><span class="n">03</span>如何读懂角色</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section id="s1">
+    <div class="wrap">
+      <div class="plate">
+        <span class="num">01</span>
+        <h2>何为英歌舞</h2>
+        <p>流传于潮汕乡野的群体之舞，融舞蹈、武术与戏曲于一体，至今仍在岁时节庆里起舞。</p>
+      </div>
+      <figure class="poster">
+        <a href="1.jpg" target="_blank" rel="noopener" title="在新标签页查看原图">
+          <img src="1.jpg" alt="英歌舞概览展板">
+        </a>
+        <figcaption>图 1　英歌舞概览：源流、艺术特色与当代传承</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="wrap">
+      <div class="plate">
+        <span class="num">02</span>
+        <h2>英歌怎么跳</h2>
+        <p>槌起槌落之间，步法与阵型彼此呼应，一队人便踏出同一种节奏。</p>
+      </div>
+      <figure class="poster">
+        <a href="2.jpg" target="_blank" rel="noopener" title="在新标签页查看原图">
+          <img src="2.jpg" alt="英歌舞动作阵型展板" loading="lazy" decoding="async">
+        </a>
+        <figcaption>图 2　英歌动作与阵型：棒法、步法与队形调度</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="s3">
+    <div class="wrap">
+      <div class="plate">
+        <span class="num">03</span>
+        <h2>如何读懂角色</h2>
+        <p>脸谱与服饰先于言语开口，色彩一落，角色的性情便已分明。</p>
+      </div>
+      <figure class="poster">
+        <a href="3.jpg" target="_blank" rel="noopener" title="在新标签页查看原图">
+          <img src="3.jpg" alt="英歌舞脸谱与服饰展板" loading="lazy" decoding="async">
+        </a>
+        <figcaption>图 3　英歌脸谱与服饰：以色彩辨认角色</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================== 第四部分开始 ==================== -->
+  <section class="wiki" id="wiki" aria-labelledby="wiki-title">
+    <div class="wrap">
+
+      <header class="wiki-head">
+        <p class="wiki-kicker">英歌八问</p>
+        <h2 id="wiki-title">英歌舞百科</h2>
+        <p class="wiki-lead">从源流到阵型，从脸谱到传承。八个话题，二十七条词条，选一个栏目，点开卡片慢慢看。</p>
+      </header>
+
+      <!-- 百科首页：八个栏目卡片 -->
+      <div class="wiki-view" id="wiki-home">
+        <div class="wiki-grid" id="wiki-grid"></div>
+        <p class="wiki-home-note">点开栏目卡片，即可展开阅读词条。</p>
+      </div>
+
+      <!-- 栏目页：词条列表 -->
+      <div class="wiki-view" id="wiki-cat" hidden>
+        <button class="wiki-back" id="wiki-back" type="button">← 返回百科首页</button>
+        <div class="wiki-cat-head">
+          <span class="wiki-cat-letter" id="wiki-cat-letter"></span>
+          <h3 id="wiki-cat-title"></h3>
+          <p id="wiki-cat-desc"></p>
+        </div>
+        <div class="wiki-list" id="wiki-list"></div>
+        <button class="wiki-back wiki-back-btm" id="wiki-back-btm" type="button">← 返回百科首页</button>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+  /* ============================================================
+     第四部分：英歌舞百科 · 数据与交互
+     修改文字只需要改下面的 WIKI_DATA，不需要动上面的 HTML。
+     字段说明：
+       letter / name / tag / desc  —— 栏目的字母、名称、一句话、说明
+       entries[] 每条词条：
+         code   词条编号（A1、B2……）
+         name   词条名
+         one    一句话核心结论（卡片收起时也显示）
+         text   展开后的科普正文
+     ============================================================ */
+  var WIKI_DATA = [
+    {
+      letter: 'A',
+      name: '源流辨析',
+      tag: '英歌到底从哪来？几种来历并排看。',
+      desc: '同一个“英歌”，有好几种来历的说法。这一栏不替你先选一个，而是把几种主要说法并排摆出来。',
+      entries: [
+        {
+          code: 'A1',
+          name: '起源：众说并存，没有定论',
+          one: '英歌起源目前没有定论，学界通行的是“多源说”，不是单一来源。',
+          text: '常见说法有傩舞说、水浒说、秧歌说、练武说、外江戏说和“综合说”等。多数研究者认为其形成时间大致在明代中后期，但这是推断，不是有确切年份的结论。地方志与民间口传各有各的说法，所以网上看到的起源版本常不一样。'
+        },
+        {
+          code: 'A2',
+          name: '傩舞说：驱邪的底色',
+          one: '不少研究把英歌的上游追到古老的傩祭与傩舞。',
+          text: '傩是古代驱疫逐鬼的仪式，戴面具、踏地、呼号。英歌的鬼面脸谱、踏地而舞、队列开道等元素，被学者看作傩文化的延续。中国非遗网对潮阳英歌的介绍里就写到它是“傩文化形态的延续”，并在明代吸收了北方大鼓子秧歌的成分。'
+        },
+        {
+          code: 'A3',
+          name: '水浒说：演的是攻打大名府',
+          one: '英歌的表演内容与人物，主要对应《水浒传》“梁山好汉攻打大名府”的故事。',
+          text: '普宁英歌的国家级非遗介绍里明确写“主要表现梁山泊英雄攻打大名府的豪情斗志和英雄气概”。队员勾画梁山好汉脸谱，头槌、二槌等角色都从水浒人物里来。'
+        },
+        {
+          code: 'A4',
+          name: '“英歌”的几种写法',
+          one: '“英歌”在民间还有秧歌、莺歌、鹦哥、鹰歌等写法。',
+          text: '潮汕话里“英歌”与“秧歌”音近，各地写法不一，这也是“秧歌说”的一个由来。有说法认为“英”取英雄之意，与梁山好汉的题材相合。名字本身就是起源争议的一部分。'
+        }
+      ]
+    },
+    {
+      letter: 'B',
+      name: '表演乐队',
+      tag: '锣鼓不只是伴奏，谁在控制整支队伍？',
+      desc: '锣鼓不只是伴奏。乐队里有什么、鼓点怎么走，为什么听鼓就能看懂英歌的节奏。',
+      entries: [
+        {
+          code: 'B1',
+          name: '大鼓是整支队伍的指挥',
+          one: '英歌的节奏、动作和变阵，都跟着大鼓的鼓点走。',
+          text: '英歌的锣鼓不只是“伴奏”，鼓师通过鼓点的快慢、轻重、停顿，提示队伍何时起、何时变阵、何时收势。“进场—列队—变阵—对击—收势”的流程，实际是靠鼓点串起来的。所以看英歌，可以先听鼓。'
+        },
+        {
+          code: 'B2',
+          name: '锣、钹、鼓的基本配置',
+          one: '英歌乐队以打击乐为主，大鼓、锣、钹是基本件。',
+          text: '常见配置是一面大鼓领奏，配若干面锣和钹，队员各掌一件，跟着鼓点敲击。不同队伍人数不同，乐器数量和种类也有出入，有的还会加小锣、小钹。'
+        },
+        {
+          code: 'B4',
+          name: '一种鼓点，反复到底',
+          one: '不少英歌队全场只反复敲一种锣鼓点，靠速度和力度变化推进情绪。',
+          text: '英歌的锣鼓点不像戏曲那样成套变化，传统上多是一个点反复循环，直到表演结束“收点”。快板队伍会根据动作和队形调整快慢。所以英歌听起来是“一条线”式的节奏，而不是段落式的音乐。'
+        }
+      ]
+    },
+    {
+      letter: 'C',
+      name: '队伍编制',
+      tag: '队里除了跳舞的人，还有谁？',
+      desc: '英歌队不是一群跳舞的人凑在一起。前棚、中棚、后棚怎么分，头槌、二槌、时迁各站哪里。',
+      entries: [
+        {
+          code: 'C1',
+          name: '前棚、中棚、后棚',
+          one: '传统英歌队按功能大体分前棚、中棚、后棚。',
+          text: '前棚是主体，队员扮梁山好汉持槌而舞；中棚多为锣鼓乐和小演唱、小戏；后棚是武术、杂耍一类的表演。由于中后棚程序繁杂，现在不少队伍演出时只保留前棚，或把锣鼓队并入前棚。香港非遗资料库的说法是“分前、后两棚，部分甚至有中棚”。'
+        },
+        {
+          code: 'C2',
+          name: '头槌与二槌',
+          one: '头槌、二槌是英歌队里领舞的两位“槌首”，走在队伍最前面。',
+          text: '头槌一般画红面红须，多扮关胜或秦明；二槌画黑面黑须，多扮李逵。两人负责带节奏、领动作，后面依次是三槌、四槌等。能当头槌的通常是队里功夫最好的人。'
+        },
+        {
+          code: 'C3',
+          name: '时迁：舞蛇开路的“总指挥”',
+          one: '英歌队最前面常有一个手执布蛇、翻着跟斗引路的人，扮的是《水浒传》里的时迁。',
+          text: '时迁不画梁山好汉的脸谱，而是黑白相间的鬼面，头戴红绸武冠，手舞银蛇，负责探路、引队、指挥变阵，被称作队伍的“灵魂”。有的队伍时迁由教练或老队员担任，也有队伍设两名时迁带新人。中板英歌的一些队伍没有这个角色。'
+        },
+        {
+          code: 'C4',
+          name: '人数：24、36、72、108',
+          one: '英歌队人数多为双数，常见 24、36、72，最多可到 108 人。',
+          text: '普宁英歌的国家级非遗介绍里写，队伍少则 24、36 人，多则 72 人，最多可达 108 人。36 人对应“三十六天罡”，108 人对应梁山一百零八将。潮阳一些队伍常以 36 人为编制。'
+        }
+      ]
+    },
+    {
+      letter: 'D',
+      name: '阵型详解',
+      tag: '海报上那三个阵型，到底怎么走？',
+      desc: '双龙出海、八卦连环、麦穗阵，各有各的走法与讲究；此外还有各队的“拿手阵”。',
+      entries: [
+        {
+          code: 'D1',
+          name: '双龙出海',
+          one: '双龙出海是两队并列（或交叉）向前推进的阵型，取“两条龙出海”之意。',
+          text: '队员分左右两列，首尾呼应，像两条龙从海里游出，一边击槌一边向前压进。这个阵型最能体现英歌“往前冲”的气势，也是巡游时最常用的队形之一。'
+        },
+        {
+          code: 'D2',
+          name: '八卦连环',
+          one: '八卦连环是绕着圈走的阵型，讲究环环相扣。',
+          text: '队伍排成圆形或螺旋形，围着中心一圈圈转动，外圈套内圈。这个阵型对脚步和间距要求高，走乱了就“连环”不起来。它和英歌的傩舞底色也有关系——绕圈本身就有驱邪、聚气的仪式感。'
+        },
+        {
+          code: 'D3',
+          name: '麦穗阵',
+          one: '麦穗阵是队员交叉穿插、像麦穗一样层层叠叠的队形。',
+          text: '两列或数列队员斜向交叉行进，从高处看像麦穗的芒刺交错。这个阵型靠的是“穿”和“插”，对队员之间的默契要求很高，稍慢半步就会撞上。'
+        },
+        {
+          code: 'D4',
+          name: '阵型不止三个，而且各队不同',
+          one: '英歌的阵型远不止双龙出海、八卦连环、麦穗阵三种。',
+          text: '常见还有二龙吐须、金龙穿水、田螺圈、四方阵、铁索链阵、落地梅花阵等。不同乡镇、不同队伍有自己的“拿手阵”，名字也常带地方色彩。看英歌不必背阵型名字，看队形怎么变、配合齐不齐就够了。'
+        }
+      ]
+    },
+    {
+      letter: 'E',
+      name: '槌法步法',
+      tag: '动作难在哪？为什么有的快有的慢？',
+      desc: '槌子多长、动作怎么发力、快慢板差在哪——看懂了这些，再看动作就清楚了。',
+      entries: [
+        {
+          code: 'E1',
+          name: '英歌槌有多长',
+          one: '英歌槌的长短和板式有关，慢板用的槌较长，快板用的槌较短。',
+          text: '慢板英歌的槌长约 60 厘米，中板约 57 厘米，快板约 40 厘米（1.2 尺）左右。槌子一般染成彩色，两头可系红缨。槌越短，抡起来越快，动作套式也越多。'
+        },
+        {
+          code: 'E2',
+          name: '扣棒、挥棍、扎马、跳步的要点',
+          one: '英歌的四个基本动作，分别考验“准、活、稳、齐”。',
+          text: '扣棒是两槌相击，要打在同一个节奏点上，声音清脆；挥棍是槌在手中绕圈翻花，靠手腕发力；扎马取自南拳马步，下盘要沉；跳步是腾空落地，全队要同时落地才好看。四样合起来，就是“一势一棒”。'
+        },
+        {
+          code: 'E3',
+          name: '快板、中板、慢板',
+          one: '英歌按节奏分慢板、中板、快板三大流派，这是潮阳、普宁一带的通行分法。',
+          text: '慢板节奏舒缓、槌长，常三四下一组；中板稳健潇洒，槌长约 57 厘米，常见五、七、八、十、十一、十三下一组；快板急促、槌短，动作套式多、队形变化大，普宁南山英歌就是快板代表。潮阳英歌整体偏中快板。'
+        },
+        {
+          code: 'E4',
+          name: '南拳的底子',
+          one: '英歌的动作和步法，大量吸收了南拳（南派武术）的东西。',
+          text: '马步、弓步、丁字步，以及“桥手”的架势，都能在英歌里找到影子。所以英歌队员往往要先练一段时间基本功，才能跟上队伍。这也是英歌“武”的一面。'
+        }
+      ]
+    },
+    {
+      letter: 'F',
+      name: '脸谱补充',
+      tag: '为什么不同队伍的英歌脸不一样？',
+      desc: '红脸、蓝脸、白脸只是流行的概括。脸谱没有统一标准，戏面与鬼面也各有来历。',
+      entries: [
+        {
+          code: 'F1',
+          name: '脸谱没有统一标准',
+          one: '英歌脸谱没有全国统一图谱，几乎每支队伍的脸谱风格都不一样。',
+          text: '同一人物，在不同流派、不同村队的脸上可能画得完全不同。常听到的“红脸忠勇、蓝脸刚烈、白脸英气”是一种流行的概括，但不要理解成“红脸一定是好人、蓝脸一定是坏人”的固定规则。看脸谱，要先看这是哪支队伍的。'
+        },
+        {
+          code: 'F2',
+          name: '戏面与鬼面',
+          one: '英歌脸谱大体分“戏面”和“鬼面”两类：戏面画水浒人物，鬼面是黑白的无名脸。',
+          text: '戏面借鉴戏曲脸谱，按梁山好汉的性格来画；鬼面以黑白两色为主，不画具体人物，被认为和傩舞的面具一脉相承。有些队伍两样都用，前面领队的时迁画的就是黑白鬼面。'
+        }
+      ]
+    },
+    {
+      letter: 'G',
+      name: '服饰细节',
+      tag: '这身行头有什么讲究？',
+      desc: '英歌服既是演出服，也是一件手工艺品。配色与配饰之外，还有一门潮绣的功夫。',
+      entries: [
+        {
+          code: 'G1',
+          name: '英歌服上的潮绣',
+          one: '讲究的英歌服饰会使用潮绣工艺，绣工精细、构图饱满。',
+          text: '随着发展，英歌服装的样式越来越接近戏服，制作中融入潮绣的钉金、垫绣等手法，让英雄人物的形象更立体。所以英歌服既是演出服，也是一件手工艺品。'
+        }
+      ]
+    },
+    {
+      letter: 'H',
+      name: '非遗与当代传承',
+      tag: '它现在活得怎么样？',
+      desc: '从 2006 年列入国家级非遗，到女子英歌队、英歌进校园、出海巡演——英歌不只在老照片里。',
+      entries: [
+        {
+          code: 'H1',
+          name: '非遗名录与时间',
+          one: '英歌 2006 年列入第一批国家级非物质文化遗产名录（传统舞蹈类，编号 Ⅲ-8）。',
+          text: '2006 年 5 月 20 日，潮阳英歌、普宁英歌一同进入第一批国家级非遗名录；2011 年，陆丰甲子英歌作为扩展项目进入第三批。潮阳在 1996 年就被命名为“中国民间艺术之乡（英歌艺术）”。'
+        },
+        {
+          code: 'H2',
+          name: '英歌的流派地图',
+          one: '英歌主要分布在汕头潮阳、潮南，揭阳普宁，以及惠来、陆丰甲子等地，各地风格不同。',
+          text: '潮阳英歌偏中快板；普宁英歌有快板、中板之分（南山英歌以快板出名，泥沟英歌以中板双抛槌闻名）；甲子英歌是队列式，分义旗、舞英歌、小戏、扛大旗四部分，动作有削槌、伏槌、掺槌、穿龙等。所以“英歌”不是一个模子，而是一大片。'
+        },
+        {
+          code: 'H3',
+          name: '女子英歌队',
+          one: '英歌并不只是男性的舞蹈，潮阳西门女子英歌队早在 1952 年就成立了。',
+          text: '西门女子英歌队是潮阳地区第一支女子英歌队，队员有学生、幼师、护士等各行各业的女性。2025 年春节，她们赴欧洲巡演。近几年，越来越多的女子英歌队和少年英歌队出现。'
+        },
+        {
+          code: 'H4',
+          name: '英歌进校园',
+          one: '潮汕多地推动英歌进校园，不少中小学和高校都组建了英歌队。',
+          text: '汕头职业技术学院设有英歌舞传承发展中心，潮南区职业技术教育中心等学校也有英歌队。校园传承让英歌有了稳定的年轻队员来源。'
+        },
+        {
+          code: 'H5',
+          name: '出海与出圈',
+          one: '2024 年春节英歌队在英国伦敦街头巡演，2025 年春节又有英歌队赴欧洲演出。',
+          text: '随着短视频传播，英歌在 2024 年春节前后“出圈”。舞剧《英歌》等舞台作品也把英歌搬上了剧场。'
+        }
+      ]
+    }
+  ];
+
+  (function(){
+    var wiki = document.getElementById('wiki');
+    if(!wiki) return;
+
+    var homeView = document.getElementById('wiki-home');
+    var catView  = document.getElementById('wiki-cat');
+    var grid     = document.getElementById('wiki-grid');
+    var list     = document.getElementById('wiki-list');
+    var letterEl = document.getElementById('wiki-cat-letter');
+    var titleEl  = document.getElementById('wiki-cat-title');
+    var descEl   = document.getElementById('wiki-cat-desc');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* 转义，防止文字里的尖括号破坏标签 */
+    function esc(s){
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    /* 把百科区域滚到视口顶部 */
+    function scrollToWiki(){
+      var top = wiki.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 8;
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    /* 生成百科首页的栏目卡片 */
+    function renderHome(){
+      var html = '';
+      for(var i = 0; i < WIKI_DATA.length; i++){
+        var c = WIKI_DATA[i];
+        html += '<button class="wiki-card" type="button" data-index="' + i + '">' +
+                  '<span class="wiki-card-top">' +
+                    '<span class="wiki-card-letter">' + c.letter + '</span>' +
+                    '<span class="wiki-card-count">' + c.entries.length + ' 条词条</span>' +
+                  '</span>' +
+                  '<span class="wiki-card-name">' + esc(c.name) + '</span>' +
+                  '<span class="wiki-card-tag">' + esc(c.tag) + '</span>' +
+                  '<span class="wiki-card-more">进入栏目 →</span>' +
+                '</button>';
+      }
+      grid.innerHTML = html;
+    }
+
+    /* 生成一条词条（details/summary，原生展开收起） */
+    function entryHTML(e){
+      return '<details class="entry">' +
+               '<summary>' +
+                 '<span class="entry-code">' + esc(e.code) + '</span>' +
+                 '<span class="entry-name">' + esc(e.name) + '</span>' +
+                 '<span class="entry-one">' + esc(e.one) + '</span>' +
+               '</summary>' +
+               '<div class="entry-body">' +
+                 '<p class="entry-text">' + esc(e.text) + '</p>' +
+                 '<button class="entry-back" type="button">↑ 收起，回到栏目</button>' +
+               '</div>' +
+             '</details>';
+    }
+
+    /* 进入某个栏目 */
+    function openCategory(index){
+      var c = WIKI_DATA[index];
+      if(!c) return;
+      letterEl.textContent = c.letter;
+      titleEl.textContent  = c.name;
+      descEl.textContent   = c.desc;
+      var html = '';
+      for(var i = 0; i < c.entries.length; i++){
+        html += entryHTML(c.entries[i]);
+      }
+      list.innerHTML = html;
+      homeView.hidden = true;
+      catView.hidden  = false;
+      scrollToWiki();
+    }
+
+    /* 回到百科首页 */
+    function showHome(){
+      homeView.hidden = false;
+      catView.hidden  = true;
+      scrollToWiki();
+    }
+
+    /* 事件绑定 */
+    grid.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.wiki-card') : null;
+      if(!btn) return;
+      openCategory(Number(btn.getAttribute('data-index')));
+    });
+
+    document.getElementById('wiki-back').addEventListener('click', showHome);
+    document.getElementById('wiki-back-btm').addEventListener('click', showHome);
+
+    /* 词条内的“收起，回到栏目” */
+    list.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.entry-back') : null;
+      if(!btn) return;
+      var d = btn.closest('details');
+      if(d) d.open = false;
+      var head = catView.querySelector('.wiki-cat-head');
+      if(head){
+        var top = head.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 16;
+        window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    });
+
+    renderHome();
+  })();
+  </script>
+  <!-- ==================== 第四部分结束 ==================== -->
+
+  <section class="end" id="end">
+    <div class="wrap">
+      <div class="block">
+        <h3>项目小结</h3>
+        <p>本次展板《一曲英歌壮，千年潮韵长》以三问为线索，由文化认知而入表演现场，再由表演现场转向角色识别。三张海报各有侧重，合起来是一次对英歌舞的完整观看：先知其来处，再观其阵势，最后读懂一张脸。</p>
+      </div>
+
+      <div class="block credit">
+        <p class="work-name">作品名称：《一曲英歌壮，千年潮韵长》</p>
+        <p class="work-authors">作者：汪雨萱、胡婉莹、刘晓彤、邓苑彤、桑妍</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>英歌三问 · 一曲英歌壮，千年潮韵长</footer>
+
+<script>
+(function(){
+  var intro = document.getElementById('intro');
+  var skip = document.getElementById('intro-skip');
+  var body = document.body;
+  if(!intro){
+    body.classList.remove('intro-lock');
+    return;
+  }
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finished = false;
+
+  function finish(){
+    if(finished) return;
+    finished = true;
+    intro.classList.add('is-out');
+    body.classList.remove('intro-lock');
+    window.setTimeout(function(){
+      if(intro.parentNode) intro.parentNode.removeChild(intro);
+    }, 700);
+  }
+
+  if(reduced){
+    if(intro.parentNode) intro.parentNode.removeChild(intro);
+    body.classList.remove('intro-lock');
+    return;
+  }
+
+  var timer = window.setTimeout(finish, 4500);
+
+  if(skip){
+    skip.addEventListener('click', function(){
+      window.clearTimeout(timer);
+      finish();
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' || e.key === 'Esc'){
+      window.clearTimeout(timer);
+      finish();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
